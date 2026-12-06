@@ -1,10 +1,16 @@
 # Managed by bundlewrap
+#
+# TLS policy: TLS 1.3 only (all TLS 1.3 suites are AEAD: AES-GCM / ChaCha20-Poly1305).
+# x25519mlkem768 = hybrid post-quantum key exchange (ML-KEM-768 + X25519).
+# Removing the classical x25519 fallback (metadata caddy2/tls/curves) makes the
+# site unreachable from browsers without PQ support (e.g. Safari < 26).
 
 % for site_name, site_config in node.metadata.get('caddy2', {}).get('sites', {}).items():
 ${site_config['domain']} {
-% if 'email' in site_config:
-    tls ${site_config['email']}
-% endif
+    tls ${site_config.get('email', '')} {
+        protocols ${tls_protocols}
+        curves ${' '.join(tls_curves)}
+    }
     reverse_proxy ${site_config['proxy_to']}
 }
 

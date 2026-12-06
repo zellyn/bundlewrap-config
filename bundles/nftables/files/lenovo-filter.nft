@@ -1,0 +1,24 @@
+# Managed by bundlewrap (bundles/nftables)
+# Own table so it coexists with tailscale's iptables-nft chains.
+table inet host_filter
+delete table inet host_filter
+table inet host_filter {
+    chain input {
+        type filter hook input priority filter; policy drop;
+
+        ct state established,related accept
+        ct state invalid drop
+        iif lo accept
+        iifname "tailscale0" accept
+        meta l4proto { icmp, ipv6-icmp } accept
+        udp dport 68 accept                      # DHCP client
+        udp dport 41641 accept                   # tailscale direct connections
+
+% for rule in lan_rules:
+        ip saddr ${lan_cidr} ${rule}
+% endfor
+% for rule in public_rules:
+        ${rule}
+% endfor
+    }
+}

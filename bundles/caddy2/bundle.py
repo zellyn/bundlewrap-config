@@ -10,6 +10,14 @@ Required metadata:
       - proxy_to: Where to proxy requests (e.g., 'localhost:3000')
       - email: Email for Let's Encrypt (optional, for cert notifications)
 
+Optional metadata:
+  - caddy2/tls/protocols: Caddy `protocols` value (default: 'tls1.3')
+  - caddy2/tls/curves: list of key exchanges (default: ['x25519mlkem768', 'x25519']).
+    Use ['x25519mlkem768'] for post-quantum-only (breaks non-PQ browsers).
+
+Caddy comes from the upstream repo (dl.cloudsmith.io), not Ubuntu universe:
+Ubuntu 26.04's caddy 2.6.2 can't do post-quantum key exchange.
+
 Example metadata:
     'caddy2': {
         'sites': {

@@ -40,11 +40,20 @@ nodes = {
             'backups',
             'ddclient',
             'caddy2',
+            'disabled-services',
             'ssh-agent',
+            'sshd',
             'systemd',
             'trifling',
         ],
         'metadata': {
+            # vsftpd: plaintext FTP with writable local-user logins; last used
+            # from the LAN in Mar 2026. Use sftp (part of sshd) instead.
+            'disabled-services': ['vsftpd.service'],
+            'sshd': {
+                'pq_only_kex': True,
+                'allow_users': ['zellyn'],
+            },
             'backups': {
                 'external_uuid': 'c690eaa6-a19e-43d5-886f-c468a738ddc9',
                 'external_mount': '/mnt/external',
@@ -70,13 +79,13 @@ nodes = {
                 'sites': {
                     'trifling': {
                         'domain': 'trifling.org',
-                        'proxy_to': 'localhost:3000',
+                        'proxy_to': '127.0.0.1:3000',
                         'email': 'zellyn@gmail.com',
                     },
                 },
             },
             'trifling': {
-                'git_sha': '3d06fe958d22b675bb4e3dcd9ef4eb0638fee678',
+                'git_sha': '48fa784fa251e683c24c975f7af88a48485a7939',
                 'google_client_id': 'encrypt$gAAAAABo9v1JCr5PW6Ur7lGMxlwUhzqDdblmKXH9bj89pj1Bz10wLjbVjbS6d125fRFvSnP6Qd55oxADv37xD5QnamVqJdLqeCSg4z5lGkfDEHctUzgORrFiBKKp4fHhaXQsGOdQzeZCPPza2D0h3Y50WTCiMsb36mY5mEaSa2E17l6pIirijMA=',
                 'google_client_secret': 'encrypt$gAAAAABo9v0i1Or6_mor0ZcIiaoeXp-JsRAH_6G8li5xR4yHQVibiEukYIyiuXI6e-C29y2liHxumNiTg_-mvM5C2LmU-d7r50SLm51ClQnl3JIHkigto7lSquGa0ywwZQec80Fb6-UT',
                 'oauth_redirect_url': 'https://trifling.org/auth/callback',
